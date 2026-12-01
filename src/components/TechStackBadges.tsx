@@ -5,7 +5,16 @@ import { motion, AnimatePresence } from "framer-motion";
 import { TECH_STACK } from "@/lib/company-content";
 import { TechIconByName } from "./TechIcons";
 
-const CATEGORIES = ["All", "Frontend", "Mobile", "Backend", "Cloud", "Database", "DevOps", "AI"] as const;
+const CATEGORIES = [
+  "All",
+  "Frontend",
+  "Mobile",
+  "Backend",
+  "Cloud",
+  "Database",
+  "DevOps",
+  "AI",
+] as const;
 
 export default function TechStackBadges() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -21,11 +30,12 @@ export default function TechStackBadges() {
   return (
     <section
       id="tech-stack"
-      className="py-12 sm:py-14 lg:py-16 overflow-hidden relative w-full"
+      className="pb-12 sm:pb-14 lg:pb-16 pt-2 sm:pt-4 overflow-hidden relative w-full"
       aria-labelledby="tech-stack-heading"
     >
-      <div className="mx-auto max-w-[1540px] px-4 sm:px-6 lg:px-10 mb-8">
-        {/* Left-Aligned Header */}
+      <div className="mx-auto max-w-[1540px] px-4 sm:px-6 lg:px-10">
+        <div className="mb-8">
+          {/* Left-Aligned Header */}
         <div className="flex flex-col items-start text-left w-full">
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/90 bg-white/95 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-700 shadow-sm backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
@@ -36,11 +46,14 @@ export default function TechStackBadges() {
             id="tech-stack-heading"
             className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0b192c] leading-[1.15]"
           >
-            Engineered with <span className="text-[#0076e4]">Modern Technologies</span>
+            Engineered with{" "}
+            <span className="text-[#0076e4]">Modern Technologies</span>
           </h2>
 
           <p className="mt-3 text-base sm:text-lg leading-relaxed text-slate-600 max-w-3xl">
-            High-velocity technology stack battle-tested across enterprise web apps, mobile solutions, cloud infrastructure, and autonomous AI automation.
+            High-velocity technology stack battle-tested across enterprise web
+            apps, mobile solutions, cloud infrastructure, and autonomous AI
+            automation.
           </p>
         </div>
 
@@ -71,11 +84,11 @@ export default function TechStackBadges() {
             );
           })}
         </div>
-      </div>
+        </div>
 
-      {selectedCategory === "All" ? (
-        <>
-          {/* Scrolling Marquee Track 1 */}
+        {selectedCategory === "All" ? (
+          <div className="mt-8">
+            {/* Scrolling Marquee Track 1 */}
           <div className="relative w-full overflow-hidden marquee-mask py-2">
             <div className="flex w-max gap-4 animate-marquee hover:[animation-play-state:paused]">
               {[...row1, ...row1, ...row1, ...row1].map((tech, idx) => (
@@ -122,11 +135,11 @@ export default function TechStackBadges() {
               ))}
             </div>
           </div>
-        </>
-      ) : (
-        /* Filtered Grid */
-        <div className="mx-auto max-w-[1540px] px-4 sm:px-6 lg:px-10">
-          <AnimatePresence mode="wait">
+          </div>
+        ) : (
+          /* Filtered Grid */
+          <div className="mt-8">
+            <AnimatePresence mode="wait">
             <motion.div
               key={selectedCategory}
               initial={{ opacity: 0, y: 15 }}
@@ -154,9 +167,10 @@ export default function TechStackBadges() {
                 </div>
               ))}
             </motion.div>
-          </AnimatePresence>
-        </div>
-      )}
+            </AnimatePresence>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

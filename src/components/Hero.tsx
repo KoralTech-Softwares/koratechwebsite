@@ -8,7 +8,12 @@ import { useState } from "react";
 const STAT_ITEMS = [
   {
     icon: (
-      <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg
+        className="w-6 h-6 text-blue-600"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -23,7 +28,12 @@ const STAT_ITEMS = [
   },
   {
     icon: (
-      <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg
+        className="w-6 h-6 text-blue-600"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -38,7 +48,12 @@ const STAT_ITEMS = [
   },
   {
     icon: (
-      <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg
+        className="w-6 h-6 text-blue-600"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -53,7 +68,12 @@ const STAT_ITEMS = [
   },
   {
     icon: (
-      <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg
+        className="w-6 h-6 text-blue-600"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -78,22 +98,26 @@ export default function Hero() {
   const [videoModalOpen, setVideoModalOpen] = useState(false);
 
   return (
-    <section id="home" className="relative overflow-hidden pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-32 lg:pb-16">
-      {/* Background Office Image with daylight & plants */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
+    <section
+      id="home"
+      className="relative w-full overflow-hidden pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20"
+    >
+      {/* Full-Bleed Background Office Image */}
+      <div className="absolute inset-0 -z-10">
         <Image
           src="/assets/images/bg.png"
           alt="Modern tech workspace"
           fill
           priority
-          className="object-cover object-center filter brightness-[1.02] contrast-[0.98]"
+          className="object-cover object-center filter brightness-[1.05] contrast-[0.95]"
         />
-        {/* Soft Left Fade: White on left for crisp text contrast, 100% transparent on right for office scene */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent lg:w-3/5" />
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f8fbfe] to-transparent" />
+        {/* Smooth Gradient overlay: White on left for text readability, fading to transparent on the right */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-transparent lg:w-2/3" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#f0f6fc] via-transparent to-transparent opacity-80" />
       </div>
 
-      <div className="mx-auto max-w-[1540px] px-4 sm:px-6 lg:px-10">
+      <div className="relative z-10 mx-auto w-full max-w-[1540px] px-4 sm:px-6 lg:px-10">
+        {/* Inner Content Grid */}
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Pill, Kinetic Headline, Subtitle, Dual CTAs & 4 Stats */}
           <motion.div
@@ -119,9 +143,9 @@ export default function Hero() {
 
             {/* Subtitle */}
             <p className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-slate-600 font-normal">
-              Driving innovation, enhancing efficiency, and achieving excellence with custom
-              software development, AI integration, and cloud solutions that help businesses grow
-              faster, smarter, and stronger.
+              Driving innovation, enhancing efficiency, and achieving excellence
+              with custom software development, AI integration, and cloud
+              solutions that help businesses grow faster, smarter, and stronger.
             </p>
 
             {/* Dual CTAs */}
@@ -208,7 +232,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Video Story Modal */}
+    {/* Video Story Modal */}
       {videoModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-md p-4"
@@ -235,10 +259,13 @@ export default function Hero() {
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blue-600 text-2xl mb-4 shadow-lg shadow-blue-500/50">
                   ▶
                 </div>
-                <h4 className="text-xl font-bold mb-2">Our Engineering Journey</h4>
+                <h4 className="text-xl font-bold mb-2">
+                  Our Engineering Journey
+                </h4>
                 <p className="max-w-md text-sm text-slate-300">
-                  Watch how Koraltech delivers requirement analysis, AI integration, and full-stack
-                  cloud platforms to clients in USA, UK, UAE, India, and Australia.
+                  Watch how Koraltech delivers requirement analysis, AI
+                  integration, and full-stack cloud platforms to clients in USA,
+                  UK, UAE, India, and Australia.
                 </p>
               </div>
             </div>
@@ -248,4 +275,3 @@ export default function Hero() {
     </section>
   );
 }
-
